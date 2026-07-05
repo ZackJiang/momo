@@ -28,6 +28,30 @@ export type Product = {
   featured?: boolean;
 };
 
+export type PromoBanner = {
+  id: string;
+  title: string;
+  subtitle: string;
+  cta: string;
+  href: string;
+  image: string;
+  accent: string;
+};
+
+export type QuickLink = {
+  id: string;
+  label: string;
+  description: string;
+  href: string;
+};
+
+export type DealSection = {
+  id: string;
+  title: string;
+  description: string;
+  productIds: string[];
+};
+
 export type MockUser = {
   id: string;
   name: string;

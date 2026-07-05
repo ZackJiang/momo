@@ -1,4 +1,4 @@
-import type { Category, Product } from "@/lib/types";
+import type { Category, DealSection, Product, PromoBanner, QuickLink } from "@/lib/types";
 
 export const categories: Category[] = [
   { id: "cat-electronics", name: "3C 家電", slug: "electronics" },
@@ -171,6 +171,72 @@ export const products: Product[] = [
     ]
   }
 ];
+
+export const hotSearches: string[] = [
+  "降噪耳機",
+  "空氣清淨機",
+  "保濕精華",
+  "休閒鞋",
+  "收納層架",
+  "戶外背包"
+];
+
+export const promoBanners: PromoBanner[] = [
+  {
+    id: "promo-summer",
+    title: "夏日生活節",
+    subtitle: "3C、居家、美妝精選下殺，今天把生活補齊。",
+    cta: "逛今日強檔",
+    href: "/products",
+    image: "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=1200&q=80",
+    accent: "滿額最高回饋 12%"
+  },
+  {
+    id: "promo-home",
+    title: "居家煥新提案",
+    subtitle: "收納、空氣、香氛與小家電，一站整理家的節奏。",
+    cta: "看居家生活",
+    href: "/products?category=home",
+    image: "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1200&q=80",
+    accent: "精選組合價"
+  }
+];
+
+export const quickLinks: QuickLink[] = [
+  { id: "member", label: "會員中心", description: "登入與帳戶", href: "/login" },
+  { id: "orders", label: "查訂單", description: "配送進度", href: "/orders" },
+  { id: "tracking", label: "追蹤清單", description: "收藏好物", href: "/products" },
+  { id: "coupons", label: "折價券", description: "優惠集中", href: "/products" },
+  { id: "cart", label: "購物車", description: "查看清單", href: "/cart" },
+  { id: "checkout", label: "結帳", description: "快速付款", href: "/cart" }
+];
+
+export const dealSections: DealSection[] = [
+  {
+    id: "limited",
+    title: "限時優惠",
+    description: "高關注商品，適合快速下手。",
+    productIds: ["prd-001", "prd-004", "prd-006"]
+  },
+  {
+    id: "today",
+    title: "今日強檔",
+    description: "商城首頁主推，從生活到通勤一次看。",
+    productIds: ["prd-002", "prd-003", "prd-005"]
+  },
+  {
+    id: "hot",
+    title: "熱銷推薦",
+    description: "評價穩定、瀏覽度高的熱門選物。",
+    productIds: ["prd-004", "prd-001", "prd-002"]
+  }
+];
+
+export function getProductsByIds(productIds: string[]) {
+  return productIds
+    .map((productId) => products.find((product) => product.id === productId))
+    .filter((product): product is Product => Boolean(product));
+}
 
 export function getProductBySlug(slug: string) {
   return products.find((product) => product.slug === slug);

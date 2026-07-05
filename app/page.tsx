@@ -1,65 +1,66 @@
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, Sparkles } from "lucide-react";
-import { CategoryNav } from "@/components/category-nav";
-import { ProductGrid } from "@/components/product-grid";
-import { SearchBar } from "@/components/search-bar";
-import { categories, products } from "@/lib/mock-data";
+import {
+  HomeCategoryRail,
+  HomeQuickPanel,
+  HotSearchLinks,
+  ProductSection,
+  PromoBannerCard
+} from "@/components/home-sections";
+import {
+  categories,
+  dealSections,
+  getProductsByIds,
+  hotSearches,
+  products,
+  promoBanners,
+  quickLinks
+} from "@/lib/mock-data";
 
 const featuredProducts = products.filter((product) => product.featured);
 
 export default function HomePage() {
   return (
-    <main>
+    <main className="pb-10">
+      <HomeCategoryRail categories={categories} />
+
       <section className="border-b border-slate-200 bg-white">
-        <div className="container-page grid gap-8 py-8 lg:grid-cols-[1fr_380px] lg:items-center lg:py-12">
-          <div className="space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700">
-              <Sparkles className="h-4 w-4" aria-hidden />
-              今日精選好物
-            </div>
-            <div className="max-w-3xl space-y-4">
-              <h1 className="text-4xl font-bold leading-tight text-ink sm:text-5xl">
-                找到剛剛好的生活選物
-              </h1>
-              <p className="max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">
-                從 3C、居家、穿搭到美妝，以清楚分類與即時搜尋快速瀏覽商品。
-              </p>
-            </div>
-            <SearchBar size="large" />
-            <CategoryNav categories={categories} />
-          </div>
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-soft">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-md bg-white">
-              <Image
-                src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=900&q=80"
-                alt="線上購物商品展示"
-                fill
-                sizes="(min-width: 1024px) 380px, 100vw"
-                className="object-cover"
-                priority
-              />
+        <div className="container-page grid gap-4 py-5 lg:grid-cols-[1fr_300px]">
+          <div className="space-y-4">
+            <PromoBannerCard banner={promoBanners[0]} />
+            <div className="grid gap-4 sm:grid-cols-2">
+              {promoBanners.slice(1).map((banner) => (
+                <div key={banner.id} className="min-h-[180px]">
+                  <PromoBannerCard banner={banner} compact />
+                </div>
+              ))}
+              <div className="rounded-lg border border-brand-100 bg-brand-50 p-5">
+                <p className="text-sm font-bold text-brand-700">登記活動</p>
+                <h2 className="mt-2 text-xl font-bold text-ink">每日簽到拿優惠</h2>
+                <p className="mt-2 text-sm leading-6 text-slate-600">
+                  將活動、折價券與推薦商品集中在首頁，逛起來更像大型商城入口。
+                </p>
+              </div>
             </div>
           </div>
+          <HomeQuickPanel quickLinks={quickLinks} />
         </div>
       </section>
 
-      <section className="container-page py-10">
-        <div className="mb-5 flex items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-bold text-ink">精選商品</h2>
-            <p className="mt-1 text-sm text-slate-600">熱門、評價高、適合快速瀏覽的商品。</p>
-          </div>
-          <Link
-            href="/products"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700"
-          >
-            查看全部
-            <ArrowRight className="h-4 w-4" aria-hidden />
-          </Link>
-        </div>
-        <ProductGrid products={featuredProducts} />
-      </section>
+      <HotSearchLinks hotSearches={hotSearches} />
+
+      {dealSections.map((section) => (
+        <ProductSection
+          key={section.id}
+          title={section.title}
+          description={section.description}
+          products={getProductsByIds(section.productIds)}
+        />
+      ))}
+
+      <ProductSection
+        title="精選商品"
+        description="熱門、評價高、適合快速瀏覽的商品。"
+        products={featuredProducts}
+      />
     </main>
   );
 }

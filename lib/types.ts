@@ -28,6 +28,14 @@ export type Product = {
   featured?: boolean;
 };
 
+export type ViewedProduct = {
+  id: string;
+  slug: string;
+  name: string;
+  price: number;
+  image: string;
+};
+
 export type PromoBanner = {
   id: string;
   title: string;

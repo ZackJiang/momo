@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { ProductFeatures } from "@/components/product-features";
 import { ProductImageGallery } from "@/components/product-image-gallery";
 import { ProductReviews } from "@/components/product-reviews";
+import { ProductViewTracker } from "@/components/product-view-tracker";
 import { RatingStars } from "@/components/rating-stars";
 import { getProductBySlug, products } from "@/lib/mock-data";
 import { formatPrice } from "@/lib/utils";
@@ -33,6 +34,7 @@ export default function ProductDetailPage({ params }: ProductDetailPageProps) {
 
   return (
     <main className="container-page py-8">
+      <ProductViewTracker product={product} />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,560px)_1fr]">
         <ProductImageGallery images={product.images} name={product.name} />
         <section className="space-y-6">

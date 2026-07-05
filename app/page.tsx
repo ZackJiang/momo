@@ -3,7 +3,7 @@ import {
   HomeQuickPanel,
   HotSearchLinks,
   ProductSection,
-  PromoBannerCard
+  PromoBannerCard,
 } from "@/components/home-sections";
 import {
   categories,
@@ -12,7 +12,7 @@ import {
   hotSearches,
   products,
   promoBanners,
-  quickLinks
+  quickLinks,
 } from "@/lib/mock-data";
 
 const featuredProducts = products.filter((product) => product.featured);
@@ -34,7 +34,9 @@ export default function HomePage() {
               ))}
               <div className="rounded-lg border border-brand-100 bg-brand-50 p-5">
                 <p className="text-sm font-bold text-brand-700">登記活動</p>
-                <h2 className="mt-2 text-xl font-bold text-ink">每日簽到拿優惠</h2>
+                <h2 className="mt-2 text-xl font-bold text-ink">
+                  每日簽到拿優惠
+                </h2>
                 <p className="mt-2 text-sm leading-6 text-slate-600">
                   將活動、折價券與推薦商品集中在首頁，逛起來更像大型商城入口。
                 </p>

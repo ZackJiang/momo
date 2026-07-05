@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { Footer } from "@/components/footer";
 import { TopBar } from "@/components/top-bar";
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ export default function RootLayout({
       <body>
         <TopBar />
         {children}
+        <Footer />
       </body>
     </html>
   );

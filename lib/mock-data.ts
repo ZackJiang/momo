@@ -186,7 +186,7 @@ export const promoBanners: PromoBanner[] = [
     id: "promo-summer",
     title: "夏日生活節",
     subtitle: "3C、居家、美妝精選下殺，今天把生活補齊。",
-    cta: "逛今日強檔",
+    cta: "逛今日限定",
     href: "/products",
     image: "https://images.unsplash.com/photo-1556742044-3c52d6e88c62?auto=format&fit=crop&w=1200&q=80",
     accent: "滿額最高回饋 12%"
@@ -220,7 +220,7 @@ export const dealSections: DealSection[] = [
   },
   {
     id: "today",
-    title: "今日強檔",
+    title: "今日限定",
     description: "商城首頁主推，從生活到通勤一次看。",
     productIds: ["prd-002", "prd-003", "prd-005"]
   },

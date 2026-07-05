@@ -54,7 +54,7 @@ const footerSections = [
     links: [
       { label: "折價券", href: "/products" },
       { label: "登記活動", href: "/products" },
-      { label: "今日強檔", href: "/products" },
+      { label: "今日限定", href: "/products" },
       { label: "APP 下載", href: "/products" }
     ]
   },

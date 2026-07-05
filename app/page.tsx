@@ -22,7 +22,7 @@ export default function HomePage() {
     <main className="pb-10">
       <HomeCategoryRail categories={categories} />
 
-      <section className="border-b border-slate-200 bg-white">
+      {/* <section className="border-b border-slate-200 bg-white">
         <div className="container-page grid gap-4 py-5 lg:grid-cols-[1fr_300px]">
           <div className="space-y-4">
             <PromoBannerCard banner={promoBanners[0]} />
@@ -45,7 +45,7 @@ export default function HomePage() {
           </div>
           <HomeQuickPanel quickLinks={quickLinks} />
         </div>
-      </section>
+      </section> */}
 
       <HotSearchLinks hotSearches={hotSearches} />
 
